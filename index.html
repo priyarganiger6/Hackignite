@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCHEDULX · Intelligent Academic Operations</title>
+<meta name="description" content="Schedules that adapt. Institutions that stay in sync.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="intro" aria-label="SCHEDULX introduction">
+  <video id="iv" autoplay muted loop playsinline poster="assets/logo.png" onerror="this.remove()"><source src="assets/intro.mp4" type="video/mp4"></video>
+  <nav class="inav"><span class="brand"><img src="favicon.png" alt="">SCHEDULX</span><button id="skip" class="btn ghost">Skip intro</button></nav>
+  <img class="logo" src="assets/logo.png" alt="SCHEDULX — Intelligent Academic Operations">
+  <span class="chip">Intelligent Academic Operations</span>
+  <h1>Schedules that <span class="gr">adapt.</span><br>Institutions that stay in sync.</h1>
+  <p>Zero-clash constraint-satisfaction timetabling, live conflict detection and minimal-ripple dynamic rescheduling for modern academic operations.</p>
+  <div class="cta"><button id="enter" class="btn pri">Enter Command Center →</button><button id="explore" class="btn">Explore Platform</button></div>
+  <div class="stats"><div><b>Zero</b><span>hard clashes</span></div><div><b>7</b><span>hard constraints</span></div><div><b>&lt; 1s</b><span>to solve a week</span></div><div><b>Live</b><span>conflict detection</span></div></div>
+</section>
+
+<div id="login" class="modal" role="dialog" aria-modal="true" aria-labelledby="lt">
+  <form id="lform" class="mbox" style="width:min(420px,92vw)">
+    <button type="button" id="lclose" class="btn sm" style="float:right" aria-label="Close">✕</button>
+    <img src="assets/logo.png" alt="SCHEDULX" style="width:100%;border-radius:10px">
+    <h2 id="lt" style="text-align:center;margin:16px 0 4px;font-size:20px">Sign in to Academic Operations</h2>
+    <div style="text-align:center;color:var(--mu);font-size:12px">Local demo session · no server, no real authentication</div>
+    <label for="ln">Operator name</label><input id="ln" value="Dr. A. Menon" autocomplete="name">
+    <label for="lr">Operations role</label><select id="lr"><option>Academic Operations Admin</option><option>Department Coordinator</option></select>
+    <label for="lp">Workspace token (demo)</label><input id="lp" type="password" value="demo-workspace" autocomplete="off">
+    <button class="btn pri" style="width:100%;justify-content:center;margin-top:18px;height:42px">Enter Command Center →</button>
+  </form>
+</div>
+
+<div id="app">
+  <aside id="aside">
+    <div class="sb-brand"><img src="favicon.png" alt="SCHEDULX logo"><div class="lbl"><b>SCHEDULX</b><small>Academic Ops</small></div></div>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <div class="sb-foot"><span class="dot"></span><span class="lbl">Scheduling engine online</span></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="top">
+      <button id="burger" class="btn icb" aria-label="Open navigation"></button>
+      <button id="tog" class="btn icb" aria-label="Collapse sidebar"></button>
+      <h2 id="crumb">Command Center</h2>
+      <span class="sp"></span>
+      <div class="sbox"><span id="sic"></span><input id="q" placeholder="Search pages, faculty, batches, rooms…" aria-label="Search"></div>
+      <div class="rel"><button id="bell" class="btn icb" aria-label="Notifications" style="position:relative"><span id="bic"></span><span class="bdot" id="bdot" style="display:none"></span></button><div class="menu" id="nm" role="menu"></div></div>
+      <div class="rel"><button id="pbtn" class="btn pbtn" aria-label="Profile menu"><span class="avatar" id="pav">OP</span><span id="pname">Operator</span></button><div class="menu" id="pm" role="menu"></div></div>
+    </header>
+    <div id="view"></div>
+  </main>
+  <button id="jfab" class="jfab" aria-label="Open Jarvis assistant" aria-expanded="false"></button>
+  <section id="jp" class="jp" role="dialog" aria-label="Jarvis assistant">
+    <header><span class="avatar">J</span><div><b>Jarvis</b><small>Academic assistant · answers from your data</small></div><button id="jx" class="btn sm icb" aria-label="Close Jarvis"></button></header>
+    <div class="msgs" id="jm"></div><div class="chips" id="jchips"></div>
+    <form id="jf" class="cin"><label class="sr" for="jq">Ask Jarvis</label><input id="jq" placeholder="Ask Jarvis…" autocomplete="off"><button class="btn pri icb" aria-label="Send">➤</button></form>
+  </section>
+</div>
+
+<div id="ed" class="modal" role="dialog" aria-modal="true" aria-labelledby="edt">
+  <div class="mbox"><button id="edx" class="btn sm" style="float:right" aria-label="Close">✕</button>
+    <div class="kick">Manual slot editor</div><h3 id="edt" style="margin-top:4px"></h3>
+    <label for="ed1">Day</label><select id="ed1"></select>
+    <label for="ed2">Start period</label><select id="ed2"></select>
+    <label for="ed3">Room / laboratory</label><select id="ed3"></select>
+    <label for="ed4">Assigned faculty</label><select id="ed4"></select>
+    <div style="display:flex;gap:8px;margin-top:20px"><button class="btn" style="flex:1;justify-content:center" onclick="document.getElementById('ed').classList.remove('on')">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="applyEdit()">Validate &amp; Move</button></div>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
